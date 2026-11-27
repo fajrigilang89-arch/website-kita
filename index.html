@@ -1,0 +1,394 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Untukmu, Selalu</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --cream: #fff1ea;
+      --gold: #ffd6a5;
+      --rose: #ff5d8f;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      overflow: hidden;
+      background: #12030a;
+      color: var(--cream);
+      font-family: "Nunito", sans-serif;
+    }
+
+    #app {
+      position: relative;
+      max-width: 480px;
+      height: 100%;
+      margin: auto;
+      overflow: hidden;
+      background: #1d030e;
+    }
+
+    #feed {
+      height: 100%;
+      overflow-y: auto;
+      scroll-snap-type: y mandatory;
+      scrollbar-width: none;
+    }
+
+    #feed::-webkit-scrollbar {
+      display: none;
+    }
+
+    .slide {
+      position: relative;
+      height: 100%;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      background: #3a0a1f;
+    }
+
+    .bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      filter: blur(22px) brightness(0.55);
+      transform: scale(1.25);
+    }
+
+    .shade {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at center, transparent 20%, rgba(40, 4, 20, 0.72) 100%);
+    }
+
+    .frame {
+      position: relative;
+      z-index: 2;
+      width: min(78%, 350px);
+      height: min(58%, 520px);
+      padding: 5px;
+      border: 2px solid rgba(255, 214, 165, 0.7);
+      border-radius: 999px 999px 25px 25px;
+      box-shadow: 0 18px 60px rgba(0, 0, 0, 0.75);
+    }
+
+    .frame img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      border-radius: 999px 999px 20px 20px;
+    }
+
+    .cap {
+      position: relative;
+      z-index: 3;
+      max-width: 88%;
+      text-align: center;
+    }
+
+    .ornament {
+      margin-bottom: 10px;
+      color: var(--gold);
+      letter-spacing: 0.35em;
+    }
+
+    .question {
+      min-height: 4.7em;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(24px, 6.5vw, 31px);
+      font-style: italic;
+      font-weight: 600;
+      line-height: 1.25;
+      text-shadow: 0 2px 12px #000;
+    }
+
+    .letter {
+      position: relative;
+      z-index: 2;
+      max-width: 85%;
+      text-align: center;
+    }
+
+    .letter h2 {
+      margin-bottom: 25px;
+      color: var(--gold);
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 42px;
+      font-style: italic;
+    }
+
+    .letter p {
+      margin: 14px 0;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 21px;
+      line-height: 1.45;
+    }
+
+    .hint {
+      position: absolute;
+      bottom: 12px;
+      z-index: 3;
+      font-size: 12px;
+      opacity: 0.75;
+    }
+
+    #cover {
+      position: absolute;
+      z-index: 20;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      padding: 30px;
+      text-align: center;
+      background: radial-gradient(circle at center, #8a1b4a, #1d030e 75%);
+      transition: 0.8s;
+    }
+
+    #cover.gone {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    #cover h1 {
+      color: var(--gold);
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 46px;
+      font-style: italic;
+      line-height: 1.05;
+    }
+
+    #cover p {
+      max-width: 280px;
+      line-height: 1.5;
+      opacity: 0.85;
+    }
+
+    #go {
+      margin-top: 10px;
+      border: 0;
+      border-radius: 40px;
+      padding: 15px 34px;
+      color: white;
+      background: linear-gradient(135deg, #ff5d8f, #ff8a5c);
+      box-shadow: 0 8px 30px rgba(255, 93, 143, 0.4);
+      font: 700 16px "Nunito", sans-serif;
+      cursor: pointer;
+    }
+
+    .heart {
+      font-size: 54px;
+      animation: beat 1.2s infinite;
+    }
+
+    @keyframes beat {
+      30% { transform: scale(1.2); }
+      60% { transform: scale(0.95); }
+    }
+
+    .dots {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      transform: translateY(-50%);
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.4);
+      transition: 0.3s;
+    }
+
+    .dot.active {
+      height: 20px;
+      border-radius: 5px;
+      background: var(--gold);
+    }
+
+    #toast {
+      position: absolute;
+      top: 70px;
+      left: 50%;
+      z-index: 30;
+      max-width: 86%;
+      padding: 10px 18px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 30px;
+      background: rgba(0, 0, 0, 0.75);
+      opacity: 0;
+      text-align: center;
+      transform: translate(-50%, -20px);
+      transition: 0.35s;
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+  </style>
+</head>
+
+<body>
+  <div id="app">
+    <div id="cover">
+      <div class="heart">❤</div>
+      <h1>Untukmu, yang kupilih setiap hari</h1>
+      <p>Geser ke atas untuk melihat potongan cerita kita.</p>
+      <button id="go" type="button">Mulai</button>
+    </div>
+
+    <div id="toast"></div>
+    <div class="dots" id="dots"></div>
+    <div id="feed"></div>
+  </div>
+
+  <script>
+    const photos = [
+      "foto1.jpg",
+      "foto2.jpg",
+      "foto3.jpg",
+      "foto4.jpg"
+    ];
+
+    const messages = [
+      "Dari semua tempat yang pernah kukunjungi, yang paling nyaman tetaplah di sampingmu.",
+      "Kamu bikin hari biasa terasa seperti hari yang ingin kuabadikan.",
+      "Malam boleh gelap, tapi di dekatmu semuanya terasa terang.",
+      "Aku tak butuh dunia yang sempurna. Cukup kamu yang tetap tinggal."
+    ];
+
+    const feed = document.getElementById("feed");
+    const dots = document.getElementById("dots");
+    const toast = document.getElementById("toast");
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+
+      window.clearTimeout(showToast.timer);
+      showToast.timer = window.setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2200);
+    }
+
+    messages.forEach((message, index) => {
+      const slide = document.createElement("section");
+      slide.className = "slide";
+
+      slide.innerHTML = `
+        <div class="bg" style="background-image:url('${photos[index]}')"></div>
+        <div class="shade"></div>
+
+        <div class="frame">
+          <img src="${photos[index]}" alt="Foto kenangan ${index + 1}">
+        </div>
+
+        <div class="cap">
+          <div class="ornament">✦ ❦ ✦</div>
+          <div class="question"></div>
+        </div>
+
+        ${index === 0 ? '<div class="hint">Geser ke atas ↑</div>' : ''}
+      `;
+
+      feed.appendChild(slide);
+
+      const dot = document.createElement("i");
+      dot.className = "dot";
+      dots.appendChild(dot);
+
+      slide.addEventListener("dblclick", () => {
+        showToast("Untukmu, selalu 🤍");
+      });
+    });
+
+    const letter = document.createElement("section");
+    letter.className = "slide";
+    letter.innerHTML = `
+      <div class="letter">
+        <div class="ornament">✦ ❦ ✦</div>
+        <h2>Untukmu</h2>
+        <p>Terima kasih sudah hadir dengan cara yang paling sederhana dan paling berarti.</p>
+        <p>Di setiap tawa dan jalan yang kita lewati, aku belajar bahwa bahagia itu punya wajahmu.</p>
+        <p>Semoga kita selalu pulang ke tempat yang sama: satu sama lain.</p>
+        <p>Aku sayang kamu, hari ini dan seterusnya. ❤</p>
+      </div>
+    `;
+
+    feed.appendChild(letter);
+
+    const finalDot = document.createElement("i");
+    finalDot.className = "dot";
+    dots.appendChild(finalDot);
+
+    const slides = [...document.querySelectorAll(".slide")];
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+
+        const index = slides.indexOf(entry.target);
+
+        dots.querySelectorAll(".dot").forEach((dot, dotIndex) => {
+          dot.classList.toggle("active", dotIndex === index);
+        });
+
+        const question = entry.target.querySelector(".question");
+        if (question) {
+          const message = messages[index];
+          let position = 0;
+          question.textContent = "";
+
+          clearInterval(question.typingTimer);
+
+          question.typingTimer = setInterval(() => {
+            position++;
+            question.textContent = message.slice(0, position);
+
+            if (position >= message.length) {
+              clearInterval(question.typingTimer);
+            }
+          }, 38);
+        }
+      });
+    }, {
+      root: feed,
+      threshold: 0.6
+    });
+
+    slides.forEach(slide => observer.observe(slide));
+
+    document.getElementById("go").addEventListener("click", () => {
+      document.getElementById("cover").classList.add("gone");
+      feed.scrollTop = 0;
+    });
+  </script>
+</body>
+</html>
